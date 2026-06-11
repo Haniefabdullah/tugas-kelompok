@@ -406,6 +406,20 @@ const foodPlaces = [
         image: "🍲",
         distance: 0.75,
         description: "Masakan Jawa tradisional yang autentik"
+    },
+    {
+        id: 29,
+        name: "Ayam Geprek Maestro",
+        lat: -7.1215,
+        lng: 110.4305,
+        category: "warung-makan",
+        price: 15000,
+        rating: 4.6,
+        address: "Jl. Gerung Sari 1C, Bulusan (Belakang Rusunawa UNDIP)",
+        location: "bulusan",
+        image: "🍗",
+        distance: 2.3,
+        description: "Ayam geprek dengan sambal khas dan nasi pulen"
     }
 ];
 

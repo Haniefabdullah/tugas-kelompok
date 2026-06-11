@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MakanDip - Persebaran Tempat Makan UNDIP Tembalang</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🍽️</span>
+                    <h1>MakanDip</h1>
+                    <p class="tagline">Cari Makan Dekat Kampus UNDIP</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Filters -->
+            <aside class="sidebar">
+                <div class="filter-container">
+                    <h2 class="filter-title">Pencarian & Filter</h2>
+
+                    <!-- Search Bar -->
+                    <div class="filter-group">
+                        <label for="search-name" class="filter-label">Nama Tempat Makan</label>
+                        <input 
+                            type="text" 
+                            id="search-name" 
+                            class="filter-input" 
+                            placeholder="Cari nama warung..."
+                        >
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Rentang Harga</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="price-filter" value="0-10000">
+                                <span>< Rp10.000</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="price-filter" value="10000-20000">
+                                <span>Rp10.000 - Rp20.000</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="price-filter" value="20000-35000">
+                                <span>Rp20.000 - Rp35.000</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="price-filter" value="35000+">
+                                <span>Rp35.000+</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Distance Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Rentang Jarak</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="distance-filter" value="0-500">
+                                <span>< 500 m</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="distance-filter" value="500-1000">
+                                <span>< 1 km</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="distance-filter" value="1000-2000">
+                                <span>< 2 km</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="distance-filter" value="2000-5000">
+                                <span>< 5 km</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Location Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Lokasi Sekitar Tembalang</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="location-filter" value="sekitar-undip">
+                                <span>Sekitar UNDIP</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="location-filter" value="tembalang-atas">
+                                <span>Tembalang Atas</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="location-filter" value="tembalang-bawah">
+                                <span>Tembalang Bawah</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="location-filter" value="jalan-prof-soedarto">
+                                <span>Jalan Prof. Soedarto</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="location-filter" value="tirto-agung">
+                                <span>Tirto Agung</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="location-filter" value="ngesrep">
+                                <span>Ngesrep</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="location-filter" value="bulusan">
+                                <span>Bulusan</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Kategori</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="category-filter" value="warung-makan">
+                                <span>Warung Makan</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="category-filter" value="restoran">
+                                <span>Restoran</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="category-filter" value="cafe">
+                                <span>Cafe</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="category-filter" value="makanan-indonesia">
+                                <span>Makanan Indonesia</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="category-filter" value="makanan-cepat-saji">
+                                <span>Makanan Cepat Saji</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" class="category-filter" value="minuman-dessert">
+                                <span>Minuman & Dessert</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Search Button -->
+                    <button id="search-btn" class="search-btn">
+                        <span>🔍 Cari Tempat Makan</span>
+                    </button>
+
+                    <!-- Results Count -->
+                    <div id="results-count" class="results-count"></div>
+
+                    <!-- Results List -->
+                    <div id="results-list" class="results-list"></div>
+                </div>
+            </aside>
+
+            <!-- Right Panel - Map & Info -->
+            <main class="map-container">
+                <div id="map" class="map"></div>
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Memproses pencarian...</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Data -->
+    <script src="data.js"></script>
+    
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
